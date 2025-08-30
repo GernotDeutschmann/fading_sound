@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Fullscreen Bild mit Sound</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover; /* Bild füllt den gesamten Bildschirm, kann zugeschnitten werden */
+      display: none; /* zuerst versteckt */
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay für den Klick -->
+  <div id="overlay">Klicke hier, um das Bild mit Sound im Vollbild zu starten</div>
+
+  <!-- Bild -->
+  <img id="bild" src="fading memories.jpg" alt="Kunstwerk">
+
+  <!-- Sound-Datei -->
+  <audio id="sound" src="bussin.mp3"></audio>
+
+  <script>
+    const overlay = document.getElementById("overlay");
+    const bild = document.getElementById("bild");
+    const sound = document.getElementById("sound");
+
+    overlay.addEventListener("click", () => {
+      overlay.style.display = "none"; // Overlay ausblenden
+      bild.style.display = "block";    // Bild einblenden
+      sound.play();                     // Sound abspielen
+
+      // Vollbild starten
+      if (bild.requestFullscreen) {
+        bild.requestFullscreen();
+      } else if (bild.webkitRequestFullscreen) { // Safari
+        bild.webkitRequestFullscreen();
+      } else if (bild.msRequestFullscreen) { // IE11
+        bild.msRequestFullscreen();
+      }
+    });
+  </script>
+
+</body>
+</html>
